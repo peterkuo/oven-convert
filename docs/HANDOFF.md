@@ -70,3 +70,11 @@ node tools/preview.mjs
 - 待 GH 發布員單線建倉 `peterkuo/oven-convert`、推送 `main`、啟用 GitHub Pages、驗證正式站與 GoatCounter 請求、並投遞公開目錄 `webApps`（含 `Beta` 標記）。
 - 實機待測：iPhone／iPad Safari 加入主畫面與斷網重開、Android Chrome 安裝與手動更新、氣炸鍋實測溫時微調回饋。
 - 日後擬移除 `Beta` 轉正前，須通過 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T14:40:33.492Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/oven-convert（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/oven-convert/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs oven-convert --sync --queue` 投遞至 `webApps` 待合批收錄。
