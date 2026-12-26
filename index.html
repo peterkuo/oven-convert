@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="apple-mobile-web-app-title" content="OvenConv">
+  <meta name="description" content="Convert recipes between °F and °C, conventional oven, convection fan oven, and air fryer temperature and time. Fast, offline, zero ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oven &amp; AirFryer Conv">
+  <meta property="og:description" content="Instant °F/°C conversion plus one-tap temperature and time conversion between conventional oven, convection oven, and air fryer.">
+  <title>Oven &amp; AirFryer Conv</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M3 9h18"></path>
+            <circle cx="8" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            <circle cx="16" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            <path d="M12 16.5a3 3 0 1 0-2.6-1.5"></path>
+            <path d="M12 13.5l1.8-1.8"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong id="appTitle" dir="auto">Oven &amp; AirFryer Conv</strong>
+          <small class="meta-line" dir="ltr"><span id="version">v001 · Beta</span> · <span class="author-text">by TaiOne</span></small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="converter-panel" aria-labelledby="sourceLabel">
+      <div class="panel-top">
+        <span id="sourceLabel" class="eyebrow" data-text="sourceLabel">Convert from</span>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button id="unitC" type="button" aria-pressed="true">°C</button>
+          <button id="unitF" type="button" aria-pressed="false">°F</button>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Source appliance">
+        <button id="modeConventional" type="button" role="tab" aria-selected="true" data-mode="conventional">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <path d="M3 9h18M7 13h10M7 16.5h10"></path>
+          </svg>
+          <span data-text="modeConventional">Conventional</span>
+        </button>
+        <button id="modeConvection" type="button" role="tab" aria-selected="false" data-mode="convection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 12c0-2.5 1.8-4 3.5-3.2 1.2.6 1 2.6-1 3.2M12 12c2.5 0 4 1.8 3.2 3.5-.6 1.2-2.6 1-3.2-1M12 12c0 2.5-1.8 4-3.5 3.2-1.2-.6-1-2.6 1-3.2M12 12c-2.5 0-4-1.8-3.2-3.5.6-1.2 2.6-1 3.2 1"></path>
+          </svg>
+          <span data-text="modeConvection">Convection</span>
+        </button>
+        <button id="modeAirfryer" type="button" role="tab" aria-selected="false" data-mode="airfryer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 10h12l-1 8.5a2 2 0 0 1-2 1.5H9a2 2 0 0 1-2-1.5L6 10z"></path>
+            <path d="M9 10V7.5a3 3 0 0 1 6 0V10"></path>
+            <path d="M10 14h4M12 12.5v3"></path>
+          </svg>
+          <span data-text="modeAirfryer">Air Fryer</span>
+        </button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-card">
+          <div class="field-head">
+            <label for="tempInput" data-text="tempLabel">Temperature</label>
+            <span id="tempEquiv" class="equiv-badge" dir="ltr">200°C = 392°F</span>
+          </div>
+          <div class="stepper">
+            <button id="tempDown" type="button" class="step-btn" aria-label="Decrease temperature">−5</button>
+            <div class="value-wrap" dir="ltr">
+              <input id="tempInput" type="number" inputmode="decimal" min="40" max="300" step="1" value="200" aria-describedby="tempEquiv">
+              <span id="tempUnit" class="unit-suffix">°C</span>
+            </div>
+            <button id="tempUp" type="button" class="step-btn" aria-label="Increase temperature">+5</button>
+          </div>
+        </div>
+
+        <div class="field-card">
+          <div class="field-head">
+            <label for="timeInput" data-text="timeLabel">Time</label>
+            <span id="timeMeta" class="equiv-badge" dir="ltr">20 min</span>
+          </div>
+          <div class="stepper">
+            <button id="timeDown" type="button" class="step-btn" aria-label="Decrease time">−1</button>
+            <div class="value-wrap" dir="ltr">
+              <input id="timeInput" type="number" inputmode="numeric" min="1" max="600" step="1" value="20" aria-describedby="timeMeta">
+              <span class="unit-suffix" data-text="minUnit">min</span>
+            </div>
+            <button id="timeUp" type="button" class="step-btn" aria-label="Increase time">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="clampNotice" class="clamp-notice" role="status" hidden></p>
+
+      <div class="presets-row">
+        <span class="row-label" data-text="presetsLabel">Presets</span>
+        <div id="presetsList" class="chip-group" role="group" aria-label="Quick presets"></div>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="resultsHeading">
+      <div class="results-head">
+        <h2 id="resultsHeading" class="eyebrow" data-text="resultsHeading">Converted settings</h2>
+        <div class="rule-toggle" role="group" aria-label="Conversion rule">
+          <button id="ruleStandard" type="button" aria-pressed="true" data-text="ruleStandard">Standard</button>
+          <button id="ruleBake" type="button" aria-pressed="false" data-text="ruleBake">Gentle Bake</button>
+        </div>
+      </div>
+
+      <div id="resultsGrid" class="results-grid"></div>
+
+      <div class="action-bar">
+        <button id="copyBtn" type="button" class="primary-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span data-text="copyResult">Copy result</span>
+        </button>
+        <button id="shareBtn" type="button" class="secondary-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>
+          </svg>
+          <span data-text="shareBtn">Share</span>
+        </button>
+        <button id="saveBtn" type="button" class="secondary-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-text="saveBtn">Save</span>
+        </button>
+        <button id="resetBtn" type="button" class="ghost-btn" data-text="reset">Reset</button>
+      </div>
+    </section>
+
+    <details id="savedPanel" class="drawer">
+      <summary>
+        <span data-text="savedTitle">Saved recipes</span>
+        <span id="savedCount" class="count-pill" dir="ltr">0</span>
+      </summary>
+      <div class="drawer-body">
+        <div class="save-label-row">
+          <input id="saveNameInput" type="text" maxlength="40" placeholder="e.g. Crispy fries" autocomplete="off">
+          <button id="saveNamedBtn" type="button" class="secondary-btn" data-text="saveWithName">Add</button>
+        </div>
+        <p id="savedEmpty" class="muted-note" data-text="savedEmpty">No saved conversions yet.</p>
+        <ul id="savedList" class="saved-list"></ul>
+        <div class="backup-row">
+          <button id="exportJsonBtn" type="button" class="small-btn" data-text="exportJson">Export JSON</button>
+          <button id="importJsonBtn" type="button" class="small-btn" data-text="importJson">Import JSON</button>
+          <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
+          <button id="clearSavedBtn" type="button" class="small-btn danger-btn" data-text="clearSaved" hidden>Clear all</button>
+        </div>
+      </div>
+    </details>
+
+    <details id="refPanel" class="drawer">
+      <summary data-text="refTableTitle">Quick °C ↔ °F chart</summary>
+      <div class="drawer-body">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th data-text="colConventional">Conventional</th>
+              <th data-text="colConvection">Convection</th>
+              <th data-text="colAirfryer">Air Fryer</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p data-text="helpIntro"></p>
+    <div class="help-box">
+      <h3 data-text="formulaTitle">Conversion rules</h3>
+      <ul class="formula-list">
+        <li data-text="formulaStdConv"></li>
+        <li data-text="formulaStdAir"></li>
+        <li data-text="formulaBakeNote"></li>
+        <li data-text="formulaSafety"></li>
+      </ul>
+    </div>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="oven-convert.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=oven-convert&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
