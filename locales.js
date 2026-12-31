@@ -93,7 +93,8 @@ const messages = {
     "importedToast": "Imported {n} recipe(s)",
     "importErrorToast": "Invalid JSON backup file",
     "resetToast": "Reset to default",
-    "defaultSavedPrefix": "Recipe"
+    "defaultSavedPrefix": "Recipe",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -187,7 +188,8 @@ const messages = {
     "importedToast": "已匯入 {n} 筆食譜",
     "importErrorToast": "JSON 備份檔格式無效",
     "resetToast": "已重設為預設值",
-    "defaultSavedPrefix": "食譜"
+    "defaultSavedPrefix": "食譜",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -281,7 +283,8 @@ const messages = {
     "importedToast": "已导入 {n} 条食谱",
     "importErrorToast": "JSON 备份文件格式无效",
     "resetToast": "已重置为默认值",
-    "defaultSavedPrefix": "食谱"
+    "defaultSavedPrefix": "食谱",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -375,7 +378,8 @@ const messages = {
     "importedToast": "{n} 件を読み込みました",
     "importErrorToast": "JSON ファイルが無効です",
     "resetToast": "初期値に戻しました",
-    "defaultSavedPrefix": "レシピ"
+    "defaultSavedPrefix": "レシピ",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -469,7 +473,8 @@ const messages = {
     "importedToast": "{n}개 불러옴",
     "importErrorToast": "유효하지 않은 JSON 파일",
     "resetToast": "기본값으로 초기화됨",
-    "defaultSavedPrefix": "레시피"
+    "defaultSavedPrefix": "레시피",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -563,7 +568,8 @@ const messages = {
     "importedToast": "{n} receta(s) importada(s)",
     "importErrorToast": "Archivo JSON no válido",
     "resetToast": "Valores restablecidos",
-    "defaultSavedPrefix": "Receta"
+    "defaultSavedPrefix": "Receta",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -657,7 +663,8 @@ const messages = {
     "importedToast": "{n} receita(s) importada(s)",
     "importErrorToast": "Arquivo JSON inválido",
     "resetToast": "Restaurado",
-    "defaultSavedPrefix": "Receita"
+    "defaultSavedPrefix": "Receita",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -751,7 +758,8 @@ const messages = {
     "importedToast": "{n} recette(s) importée(s)",
     "importErrorToast": "Fichier JSON invalide",
     "resetToast": "Réinitialisé",
-    "defaultSavedPrefix": "Recette"
+    "defaultSavedPrefix": "Recette",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -845,7 +853,8 @@ const messages = {
     "importedToast": "{n} Rezept(e) importiert",
     "importErrorToast": "Ungültige JSON-Datei",
     "resetToast": "Zurückgesetzt",
-    "defaultSavedPrefix": "Rezept"
+    "defaultSavedPrefix": "Rezept",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -939,7 +948,8 @@ const messages = {
     "importedToast": "{n} ricetta/e importata/e",
     "importErrorToast": "File JSON non valido",
     "resetToast": "Reimpostato",
-    "defaultSavedPrefix": "Ricetta"
+    "defaultSavedPrefix": "Ricetta",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -1033,7 +1043,8 @@ const messages = {
     "importedToast": "Импортировано: {n}",
     "importErrorToast": "Некорректный JSON",
     "resetToast": "Сброшено",
-    "defaultSavedPrefix": "Рецепт"
+    "defaultSavedPrefix": "Рецепт",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -1127,7 +1138,8 @@ const messages = {
     "importedToast": "{n} tarif içe aktarıldı",
     "importErrorToast": "Geçersiz JSON dosyası",
     "resetToast": "Sıfırlandı",
-    "defaultSavedPrefix": "Tarif"
+    "defaultSavedPrefix": "Tarif",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -1221,7 +1233,8 @@ const messages = {
     "importedToast": "تم استيراد {n} وصفة",
     "importErrorToast": "ملف JSON غير صالح",
     "resetToast": "تمت إعادة الضبط",
-    "defaultSavedPrefix": "وصفة"
+    "defaultSavedPrefix": "وصفة",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1315,7 +1328,8 @@ const messages = {
     "importedToast": "{n} रेसिपी आयात हुईं",
     "importErrorToast": "अमान्य JSON फ़ाइल",
     "resetToast": "रीसेट हुआ",
-    "defaultSavedPrefix": "रेसिपी"
+    "defaultSavedPrefix": "रेसिपी",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -1409,7 +1423,8 @@ const messages = {
     "importedToast": "{n} টি রেসিপি আমদানি হয়েছে",
     "importErrorToast": "অবৈধ JSON ফাইল",
     "resetToast": "রিসেট হয়েছে",
-    "defaultSavedPrefix": "রেসিপি"
+    "defaultSavedPrefix": "রেসিপি",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1503,7 +1518,8 @@ const messages = {
     "importedToast": "{n} resep diimpor",
     "importErrorToast": "File JSON tidak valid",
     "resetToast": "Direset",
-    "defaultSavedPrefix": "Resep"
+    "defaultSavedPrefix": "Resep",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1597,7 +1613,8 @@ const messages = {
     "importedToast": "Đã nhập {n} công thức",
     "importErrorToast": "Tệp JSON không hợp lệ",
     "resetToast": "Đã đặt lại",
-    "defaultSavedPrefix": "Công thức"
+    "defaultSavedPrefix": "Công thức",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -1691,7 +1708,8 @@ const messages = {
     "importedToast": "นำเข้า {n} สูตรแล้ว",
     "importErrorToast": "ไฟล์ JSON ไม่ถูกต้อง",
     "resetToast": "รีเซ็ตแล้ว",
-    "defaultSavedPrefix": "สูตร"
+    "defaultSavedPrefix": "สูตร",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
